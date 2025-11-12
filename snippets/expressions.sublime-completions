@@ -89,7 +89,7 @@
             "trigger": "bezier()",
             "contents": "bezier()",
             "kind": "function",
-            "details": "Channel segment function: Bezier interpoloation spline"
+            "details": "Channel segment function: Bezier interpolation spline"
         },
         {
             "trigger": "bitand(abits, bbits)",
@@ -356,6 +356,24 @@
             "details": "Tests if a plane exists on a compositing node."
         },
         {
+            "trigger": "copinputcablesize(cop_node, port_number)",
+            "contents": "copinputcablesize(${1:cop_node}, ${2:port_number})",
+            "kind": "function",
+            "details": "Returns the number of wires in a cable leading into a COP node's input"
+        },
+        {
+            "trigger": "copinputisnull(cop_node, port_number, wire_index)",
+            "contents": "copinputisnull(${1:cop_node}, ${2:port_number}, ${3:wire_index})",
+            "kind": "function",
+            "details": "Checks for presence of data flowing into a COP node's input port."
+        },
+        {
+            "trigger": "copinputtype(cop_node, port_number, wire_index)",
+            "contents": "copinputtype(${1:cop_node}, ${2:port_number}, ${3:wire_index})",
+            "kind": "function",
+            "details": "Returns type information of a COP node's input port."
+        },
+        {
             "trigger": "copmeta(compositing_node, metadata_name, index)",
             "contents": "copmeta(${1:compositing_node}, ${2:metadata_name}, ${3:index})",
             "kind": "function",
@@ -366,6 +384,24 @@
             "contents": "copmetas(${1:compositing_node}, ${2:metadata_name})",
             "kind": "function",
             "details": "Returns string metadata from a compositing node."
+        },
+        {
+            "trigger": "copoutputcablesize(cop_node, port_number)",
+            "contents": "copoutputcablesize(${1:cop_node}, ${2:port_number})",
+            "kind": "function",
+            "details": "Returns the number of wires in a cable coming out of a COP node's output"
+        },
+        {
+            "trigger": "copoutputisnull(cop_node, port_number, wire_index)",
+            "contents": "copoutputisnull(${1:cop_node}, ${2:port_number}, ${3:wire_index})",
+            "kind": "function",
+            "details": "Checks for presence of data flowing out of a COP node's output port."
+        },
+        {
+            "trigger": "copoutputtype(cop_node, port_number, wire_index)",
+            "contents": "copoutputtype(${1:cop_node}, ${2:port_number}, ${3:wire_index})",
+            "kind": "function",
+            "details": "Returns type information of a COP node's output port."
         },
         {
             "trigger": "cos(degrees)",
@@ -1265,7 +1301,7 @@
             "trigger": "ltrim(s, trim_characters)",
             "contents": "ltrim(${1:s}, ${2:trim_characters})",
             "kind": "function",
-            "details": ""
+            "details": "Trims white sapce from the front of a string."
         },
         {
             "trigger": "match()",
@@ -1734,6 +1770,18 @@
             "contents": "pdgattrib(${1:name}, ${2:index})",
             "kind": "function",
             "details": "Returns the value of a PDG work item attrib"
+        },
+        {
+            "trigger": "pdgattribfile(name, index, tag, localize)",
+            "contents": "pdgattribfile(${1:name}, ${2:index}, ${3:tag}, ${4:localize})",
+            "kind": "function",
+            "details": "Returns the value of a PDG work item attrib as a file path"
+        },
+        {
+            "trigger": "pdgattribfilevals(name, tag, localize)",
+            "contents": "pdgattribfilevals(${1:name}, ${2:tag}, ${3:localize})",
+            "kind": "function",
+            "details": "Returns the space separated list of file pathss for a PDG work item"
         },
         {
             "trigger": "pdgattriblist()",
@@ -2357,13 +2405,13 @@
             "trigger": "stripmatrix(mat)",
             "contents": "stripmatrix(${1:mat})",
             "kind": "function",
-            "details": "Strips non-essential characters from the string representation of a matrix or vector"
+            "details": "Strips non-essential characters from the string representation of a"
         },
         {
             "trigger": "strlen(s)",
             "contents": "strlen(${1:s})",
             "kind": "function",
-            "details": "Returns the number of characters in a string"
+            "details": "strlen"
         },
         {
             "trigger": "strmatch(pattern, s)",
@@ -2477,7 +2525,7 @@
             "trigger": "trim(s, trim_characters)",
             "contents": "trim(${1:s}, ${2:trim_characters})",
             "kind": "function",
-            "details": ""
+            "details": "Trims white sapce from either side of a string."
         },
         {
             "trigger": "trunc(number)",
@@ -2508,6 +2556,12 @@
             "contents": "unituv(${1:surface_node}, ${2:prim_num}, ${3:uv_real}, ${4:D_U|D_V})",
             "kind": "function",
             "details": "Converts real UV to unit UV."
+        },
+        {
+            "trigger": "usdprims(usd_stage, pattern, allow_proxies)",
+            "contents": "usdprims(${1:usd_stage}, ${2:pattern}, ${3:allow_proxies})",
+            "kind": "function",
+            "details": "Returns the paths of the USD primitives that match a pattern."
         },
         {
             "trigger": "uvdist(surface_node, prim1_num, u1, v1, surface_node, prim2_num, u2, v2)",
