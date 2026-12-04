@@ -1,10 +1,14 @@
 body {
-    font-family: "Segoe UI" Helvetica sans-serif;
-    margin: .25rem .5rem .5rem, .5rem;
+    font-family: "Segoe UI", Helvetica, sans-serif;
+    margin: .25rem .5rem .5rem .5rem;
     --codecolor: color(var(--background) blend(grey 70%));
     --radius: 0.25rem;
 }
-p { margin: 0 0 0.5rem 0 }
+a {
+    color: var(--bluish);
+    text-decoration: none;
+}
+p { margin: 0 0 0.5rem 0; }
 h1 {
     display: inline;
     font-size: 1.5rem;
@@ -19,9 +23,9 @@ h2 {
     font-size: 1.25rem;
     font-style: italic;
 }
-.usage { margin: .5rem 0 }
+.usage { margin: .5rem 0; }
 .argument {
-    display:inline;
+    display: inline;
     padding: 0 .15rem;
 }
 code {
@@ -32,6 +36,7 @@ code {
 .codeblock {
     background-color: var(--codecolor);
     border-radius: var(--radius);
+    margin: 0.5rem 0;
     padding: .5rem;
 }
 .codeline {

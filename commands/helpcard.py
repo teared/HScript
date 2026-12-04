@@ -4,45 +4,65 @@ import webbrowser
 import sublime
 import sublime_plugin
 
+_CSS = None
+_HELPCARDS = None
+
+
+def _load_resources():
+    global _CSS, _HELPCARDS
+    if _CSS is None:
+        _CSS = sublime.load_resource('Packages/HScript/commands/helpcard.css')
+    if _HELPCARDS is None:
+        _HELPCARDS = json.loads(sublime.load_resource('Packages/HScript/commands/helpcards.json'))
+    return _CSS, _HELPCARDS
+
+
+def _render_card(term, css, helpcards):
+    if term in helpcards:
+        return '<style>%s</style>%s' % (css, helpcards[term])
+    return '''
+    <style>{style}</style>
+
+    <body>
+        <h1>{term}</h1>
+        <p class="summary">
+        No popup help available for "{term}".
+        </p>
+        <p>Search online:
+            <a href="https://cse.google.com/cse?cx=001106583893786776783%3A4dnyszriw9c&amp;q={term}">Docs</a> |
+            <a href="https://www.google.com/search?q=site%3Asidefx.com+OR+site%3Aodforce.net+{term}">Community</a> |
+            <a href="https://www.google.com/search?q={term}">Internet</a>
+        </p>
+    </body>
+    '''.format(term=term, style=css)
+
 
 class HscriptHelpcardCommand(sublime_plugin.TextCommand):
     '''Show documentation for function under cursor.'''
-
-    def __init__(self, *args, **kwargs):
-        self.css = sublime.load_resource('Packages/HScript/commands/helpcard.css')
-        self.helpcards = json.loads(sublime.load_resource('Packages/HScript/commands/helpcards.json'))
-        super().__init__(*args, **kwargs)
 
     def is_enabled(self):
         return self.view.score_selector(self.view.sel()[0].a, 'source.hscript') > 0
 
     def run(self, edit):
-        # Expand to full token under cursor.
+        css, helpcards = _load_resources()
         first_sel = self.view.sel()[0].a
         word = self.view.substr(self.view.word(first_sel))
 
-        if word in self.helpcards:
-            html = '<style>%s</style>%s' % (self.css, self.helpcards[word])
-        else:
-            # Not sure if search on Google CSE will always work. Will see...
-            # Last cx parameter was: 001106583893786776783:4dnyszriw9c
-            html = '''
-            <style>{style}</style>
-
-            <body>
-                <h1>{term}</h1>
-                <p class="summary">
-                No popup help available for "{term}".
-                </p>
-                <p>Search online:
-                    <a href="https://cse.google.com/cse?cx=001106583893786776783%3A4dnyszriw9c&amp;q={term}">Docs</a> |
-                    <a href="https://encrypted.google.com/search?&amp;q=site%3Asidefx.com+OR+site%3Aodforce.net+{term}">Community</a> |
-                    <a href="https://encrypted.google.com/search?&amp;q={term}">Internet</a>
-                </p>
-            </body>
-            '''.format(term=word, style=self.css)
+        def on_navigate(href):
+            prefix = 'https://www.sidefx.com/docs/houdini/expressions/'
+            if href.startswith(prefix):
+                target = href[len(prefix):].split('#', 1)[0]
+                if target.endswith('.html'):
+                    target = target[:-5]
+                if target in helpcards and target != word:
+                    self.view.update_popup(_render_card(target, css, helpcards))
+                    return
+            webbrowser.open(href)
 
         s = sublime.load_settings('HScript.sublime-settings')
-        self.view.show_popup(html, on_navigate=webbrowser.open,
-                             max_width=s.get('popup_max_width'),
-                             max_height=s.get('popup_max_height'))
+        self.view.show_popup(
+            _render_card(word, css, helpcards),
+            on_navigate=on_navigate,
+            max_width=s.get('popup_max_width'),
+            max_height=s.get('popup_max_height'),
+        )

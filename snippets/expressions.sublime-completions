@@ -34,8 +34,7 @@
         {
             "trigger": "arclenD(surface_node, prim_num, ustart, ustop, divs)",
             "contents": "arclenD(${1:surface_node}, ${2:prim_num}, ${3:ustart}, ${4:ustop}, ${5:divs})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "arg(line, argNum)",
@@ -142,8 +141,7 @@
         {
             "trigger": "ch(channel)",
             "contents": "ch(${1:channel})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "chexist(channel_name)",
@@ -278,10 +276,15 @@
             "details": "Returns the value of a ramp parameter at a specific position and frame."
         },
         {
+            "trigger": "chrampraw(ramp_path)",
+            "contents": "chrampraw(${1:ramp_path})",
+            "kind": "function",
+            "details": "Serializes a ramp into a string."
+        },
+        {
             "trigger": "chrampt(ramp_path, position, component_index, time)",
             "contents": "chrampt(${1:ramp_path}, ${2:position}, ${3:component_index}, ${4:time})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "chs(channel)",
@@ -402,6 +405,12 @@
             "contents": "copoutputtype(${1:cop_node}, ${2:port_number}, ${3:wire_index})",
             "kind": "function",
             "details": "Returns type information of a COP node's output port."
+        },
+        {
+            "trigger": "coppairednode(cop_node)",
+            "contents": "coppairednode(${1:cop_node})",
+            "kind": "function",
+            "details": "Returns path of the node paired with the given block node."
         },
         {
             "trigger": "cos(degrees)",
@@ -910,8 +919,7 @@
         {
             "trigger": "explodematrixpr(mat, p, pr, trs, xyz, component)",
             "contents": "explodematrixpr(${1:mat}, ${2:p}, ${3:pr}, ${4:trs}, ${5:xyz}, ${6:component})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "findfile(filename)",
@@ -1120,14 +1128,12 @@
         {
             "trigger": "imgbounds(foo, bar, baz, qux)",
             "contents": "imgbounds(${1:foo}, ${2:bar}, ${3:baz}, ${4:qux})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "index(source, pattern)",
             "contents": "index(${1:source}, ${2:pattern})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "instancepoint()",
@@ -1156,14 +1162,12 @@
         {
             "trigger": "iprquery(query, pane, x, y)",
             "contents": "iprquery(${1:query}, ${2:pane}, ${3:x}, ${4:y})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "iprquerys(query, pane, x, y)",
             "contents": "iprquerys(${1:query}, ${2:pane}, ${3:x}, ${4:y})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "isclosed(surface_node, prim_num)",
@@ -1708,8 +1712,7 @@
         {
             "trigger": "opstreamname(nodepath)",
             "contents": "opstreamname(${1:nodepath})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "opsubpath(node)",
@@ -2092,38 +2095,32 @@
         {
             "trigger": "property(path, default)",
             "contents": "property(${1:path}, ${2:default})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "propertyf(path, frame, default)",
             "contents": "propertyf(${1:path}, ${2:frame}, ${3:default})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "propertys(path, default)",
             "contents": "propertys(${1:path}, ${2:default})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "propertysop(path, default)",
             "contents": "propertysop(${1:path}, ${2:default})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "propertysraw(path, default)",
             "contents": "propertysraw(${1:path}, ${2:default})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "propertyt(path, time, default)",
             "contents": "propertyt(${1:path}, ${2:time}, ${3:default})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "pulse(value, start, end)",
@@ -2242,8 +2239,7 @@
         {
             "trigger": "rtrim(s, trim_characters)",
             "contents": "rtrim(${1:s}, ${2:trim_characters})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "run(command)",
@@ -2662,8 +2658,7 @@
         {
             "trigger": "vlength2(vec)",
             "contents": "vlength2(${1:vec})",
-            "kind": "function",
-            "details": ""
+            "kind": "function"
         },
         {
             "trigger": "vmatch()",
@@ -2790,6 +2785,12 @@
             "contents": "wrap(${1:value}, ${2:minimum}, ${3:maximum})",
             "kind": "function",
             "details": "Wraps a value between a minimum and maximum."
+        },
+        {
+            "trigger": "wrapmod(value, modulos)",
+            "contents": "wrapmod(${1:value}, ${2:modulos})",
+            "kind": "function",
+            "details": "Performs a modulos operation with wrapping semantics."
         },
         {
             "trigger": "xyzdist(x, y, z, surface_node, prim_num, return_type)",

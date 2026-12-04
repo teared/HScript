@@ -21,9 +21,9 @@ Open [issues] for bug reports, requests, suggestions, etc.
 
 ## Screenshots
 
-![alt tag](https://raw.githubusercontent.com/teared/packages-dev/master/develop/img/expressions.png)
-![alt tag](https://raw.githubusercontent.com/teared/packages-dev/master/develop/img/exhelpcard.png)
-![alt tag](https://raw.githubusercontent.com/teared/packages-dev/master/develop/img/hscript.png)
+![alt tag](https://raw.githubusercontent.com/teared/packages-dev/master/img/expressions.png)
+![alt tag](https://raw.githubusercontent.com/teared/packages-dev/master/img/exhelpcard.png)
+![alt tag](https://raw.githubusercontent.com/teared/packages-dev/master/img/hscript.png)
 
 
 ## Setup
